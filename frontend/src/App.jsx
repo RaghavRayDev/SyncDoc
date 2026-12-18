@@ -1,8 +1,12 @@
+
+
+
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { useAuth } from "./context/AuthContext.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
+import Editor from "./pages/Editor.jsx";
 
 // guest=true: sirf logged-out users ke liye
 function Guard({ guest = false }) {
@@ -21,6 +25,7 @@ export default function App() {
       </Route>
       <Route element={<Guard />}>
         <Route path="/" element={<Dashboard />} />
+        <Route path="/doc/:id" element={<Editor />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
